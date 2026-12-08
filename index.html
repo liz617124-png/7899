@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>斷背山 Brokeback Mountain | 經典浪漫劇情電影致敬網站</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Serif TC (襯線體營造電影感) 與 Playfair Display (英文經典標題) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=Noto+Serif+TC:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', '"Cormorant Garamond"', 'serif'],
+                        display: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        mountain: {
+                            950: '#0b0f13', // 深夜山影
+                            900: '#131a21', // 暮色深藍
+                            800: '#1e2933', // 岩灰藍
+                            700: '#2f4150', // 遠山青
+                            500: '#5c768d', // 晨霧藍
+                        },
+                        earth: {
+                            100: '#f5f1ea', // 羊皮紙米白
+                            200: '#e6dec8', // 乾燥草原
+                            400: '#c5a880', // 溫暖琥珀金
+                            600: '#8c6239', // 皮革棕
+                            800: '#4a3219', // 篝火木炭
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-mountain-950 text-earth-100 font-sans antialiased selection:bg-earth-400 selection:text-mountain-950 overflow-x-hidden">
+
+    <!-- 1. 導覽列 (Navigation Bar - Glassmorphism 玻璃擬態) -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 md:px-12 border-b border-transparent">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- 網站 Logo -->
+            <a href="#hero" class="flex flex-col group">
+                <span class="font-display text-xl md:text-2xl tracking-[0.2em] uppercase text-earth-100 group-hover:text-earth-400 transition-colors">Brokeback Mountain</span>
+                <span class="text-[10px] tracking-[0.35em] text-earth-400/80 uppercase">A Film by Ang Lee &bull; 2005</span>
+            </a>
+
+            <!-- 桌面版選單 (對應指定區塊) -->
+            <div class="hidden md:flex items-center space-x-7 text-sm tracking-widest">
+                <a href="#hero" class="text-earth-200 hover:text-earth-400 transition-colors py-2">主視覺</a>
+                <a href="#story" class="text-earth-200 hover:text-earth-400 transition-colors py-2">劇情介紹</a>
+                <a href="#trailer" class="text-earth-200 hover:text-earth-400 transition-colors py-2">預告片</a>
+                <a href="#info" class="text-earth-200 hover:text-earth-400 transition-colors py-2">作品資訊</a>
+                <a href="#cast" class="text-earth-200 hover:text-earth-400 transition-colors py-2">演員介紹</a>
+                <a href="#gallery" class="text-earth-200 hover:text-earth-400 transition-colors py-2">劇照畫廊</a>
+            </div>
+
+            <!-- 手機版漢堡選單按鈕 -->
+            <button id="mobile-menu-btn" aria-label="開啟選單" class="md:hidden p-2 text-earth-100 hover:text-earth-400 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 手機版展開選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-mountain-900/95 backdrop-blur-md border-b border-earth-400/20 mt-4 rounded-xl p-6 space-y-3 text-center">
+            <a href="#hero" class="block text-earth-200 hover:text-earth-400 py-2 tracking-widest mobile-link">主視覺</a>
+            <a href="#story" class="block text-earth-200 hover:text-earth-400 py-2 tracking-widest mobile-link">劇情介紹</a>
+            <a href="#trailer" class="block text-earth-200 hover:text-earth-400 py-2 tracking-widest mobile-link">預告片</a>
+            <a href="#info" class="block text-earth-200 hover:text-earth-400 py-2 tracking-widest mobile-link">作品資訊</a>
+            <a href="#cast" class="block text-earth-200 hover:text-earth-400 py-2 tracking-widest mobile-link">演員介紹</a>
+            <a href="#gallery" class="block text-earth-200 hover:text-earth-400 py-2 tracking-widest mobile-link">劇照畫廊</a>
+        </div>
+    </nav>
+
+    <!-- 2. 主視覺區塊 (Hero Section) -->
+    <header id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景山脈意象圖片 (搭配視差與漸層遮罩 - 電影真實取景地：加拿大亞伯達省洛磯山脈 Mt. Lougheed) -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mt._Lougheed.jpg" 
+                 alt="《斷背山》真實取景地：加拿大亞伯達省洛磯山脈 Mt. Lougheed" 
+                 onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85'"
+                 class="w-full h-full object-cover object-center scale-105 transition-transform duration-1000" id="hero-bg">
+            <!-- 多層次電影暗角與漸層 -->
+            <div class="absolute inset-0 bg-gradient-to-b from-mountain-950/70 via-mountain-950/40 to-mountain-950"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-mountain-950/80 via-transparent to-mountain-950/80"></div>
+        </div>
+
+        <!-- 主視覺文字內容 -->
+        <div class="relative z-10 max-w-5xl mx-auto px-6 text-center pt-20">
+            <p class="text-earth-400 text-xs md:text-sm tracking-[0.35em] uppercase mb-4 opacity-90">
+                威尼斯影展金獅獎 &bull; 奧斯卡最佳導演 &bull; 上映20週年 4K 數位修復經典
+            </p>
+            <h1 class="font-serif text-5xl sm:text-7xl md:text-8xl font-light tracking-wider text-earth-100 mb-3 drop-shadow-2xl">
+                斷 背 山
+            </h1>
+            <h2 class="font-display italic text-2xl sm:text-3xl md:text-4xl text-earth-200/90 tracking-widest mb-8">
+                Brokeback Mountain
+            </h2>
+            
+            <!-- 經典台詞引言 -->
+            <div class="max-w-xl mx-auto border-y border-earth-400/30 py-5 my-8 backdrop-blur-xs">
+                <p class="font-serif text-base md:text-lg text-earth-200 italic leading-relaxed">
+                    「我真希望我知道該怎麼戒掉你。」
+                </p>
+                <p class="font-display text-sm text-earth-400 mt-1 tracking-wider">
+                    "I wish I knew how to quit you."
+                </p>
+            </div>
+
+            <!-- 互動按鈕群組 -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+                <a href="#trailer" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-earth-400 text-mountain-950 font-medium tracking-widest text-sm hover:bg-earth-200 transition-all shadow-lg shadow-earth-400/20 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                    觀賞官方預告片
+                </a>
+                <a href="#story" class="w-full sm:w-auto px-8 py-3.5 rounded-full border border-earth-200/40 text-earth-100 font-light tracking-widest text-sm hover:border-earth-400 hover:text-earth-400 transition-all backdrop-blur-sm">
+                    閱讀劇情介紹
+                </a>
+            </div>
+        </div>
+
+        <!-- 向下捲動提示 -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce text-earth-400/70">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </header>
+
+    <!-- 3. 劇情介紹 (Story & Synopsis + 互動時間軸 + 視覺符號解析) -->
+    <section id="story" class="py-24 md:py-32 px-6 md:px-12 relative">
+        <div class="max-w-6xl mx-auto">
+            <!-- 區塊標題 -->
+            <div class="text-center mb-16">
+                <span class="text-earth-400 text-xs tracking-[0.35em] uppercase">Synopsis &amp; Narrative</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-earth-100 mt-2 mb-6">劇情介紹：跨越二十年的山谷回音</h2>
+                <div class="w-16 h-px bg-earth-400/60 mx-auto"></div>
+            </div>
+
+            <!-- 故事大綱雙欄排版 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-16">
+                <div class="lg:col-span-6 space-y-6 text-earth-200/90 leading-loose font-light text-base md:text-lg">
+                    <p>
+                        故事橫跨 <strong class="text-earth-100 font-medium">1963 年至 1983 年</strong> 的美國懷俄明州與德州。1963年夏天，兩個年輕且背景迥異的男子——沉默寡言的牧場工人 <strong class="text-earth-400 font-normal">艾尼斯·德爾·瑪爾（Ennis Del Mar）</strong> 與熱情奔放的牛仔競技手 <strong class="text-earth-400 font-normal">傑克·崔斯特（Jack Twist）</strong>，受僱在懷俄明州的「斷背山」高海拔牧場看守羊群。
+                    </p>
+                    <p>
+                        在與世隔絕的壯麗山谷與寒冷篝火旁，孤寂使兩人產生了超越友誼的深厚愛戀。夏天結束後，迫於當時保守嚴苛的社會眼光與生存壓力，兩人各自回到山下的世俗生活，分別娶妻生子。
+                    </p>
+                    <p>
+                        然而，這段在斷背山點燃的情感並未隨時間消逝。在接下來的二十年間，他們只能透過偶爾的明信片與每年一兩次「上山釣魚」的藉口短暫相聚，在壓抑、渴望與遺憾中度過一生。
+                    </p>
+                </div>
+
+                <!-- 重要視覺符號解析卡片 (取自搜尋報告) -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="bg-mountain-900/80 border border-earth-400/20 rounded-2xl p-6 md:p-8 backdrop-blur-sm">
+                        <span class="text-xs uppercase tracking-widest text-earth-400">Symbolic Motifs &bull; 經典視覺符號</span>
+                        <h3 class="font-serif text-2xl text-earth-100 mt-1 mb-4">兩件舊襯衫與斷背山明信片</h3>
+                        <div class="space-y-4 text-sm text-earth-200/85 font-light leading-relaxed">
+                            <div class="p-4 rounded-xl bg-mountain-950/60 border border-earth-400/10">
+                                <h4 class="font-serif text-base text-earth-400 mb-1">01. 相擁的兩件襯衫</h4>
+                                <p>1963年夏天兩人在山上扭打時沾上彼此血跡的襯衫。傑克生前將艾尼斯的格子襯衫套在自己的藍色牛仔襯衫裡，象徵「你中有我」的守護；艾尼斯發現後則將順序對調，象徵自己永遠為傑克遮風擋雨。</p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-mountain-950/60 border border-earth-400/10">
+                                <h4 class="font-serif text-base text-earth-400 mb-1">02. 斷背山明信片</h4>
+                                <p>兩人二十年間維繫聯繫的唯一信物，也是片尾艾尼斯掛在拖車屋衣櫃門內側的永恆記憶，伴隨著那句令人心碎的「傑克，我發誓……」。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 互動式故事時間軸切換器 -->
+            <div class="bg-mountain-900/80 border border-earth-400/20 rounded-2xl p-6 md:p-10 backdrop-blur-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between mb-8 gap-4">
+                    <div>
+                        <h3 class="font-serif text-2xl text-earth-100">二十年情感軌跡時間軸</h3>
+                        <p class="text-sm text-earth-200/70 mt-1">點擊年份節點，回顧他們生命中的重要轉折</p>
+                    </div>
+                    <!-- 年份按鈕 -->
+                    <div class="flex flex-wrap gap-2" id="timeline-tabs">
+                        <button data-year="1963" class="timeline-btn active px-4 py-2 rounded-full text-sm tracking-wider transition-all bg-earth-400 text-mountain-950 font-medium">1963 盛夏初遇</button>
+                        <button data-year="1967" class="timeline-btn px-4 py-2 rounded-full text-sm tracking-wider transition-all bg-mountain-800 text-earth-200 hover:bg-mountain-700">1967 四年重逢</button>
+                        <button data-year="1975" class="timeline-btn px-4 py-2 rounded-full text-sm tracking-wider transition-all bg-mountain-800 text-earth-200 hover:bg-mountain-700">1975 釣魚之約</button>
+                        <button data-year="1983" class="timeline-btn px-4 py-2 rounded-full text-sm tracking-wider transition-all bg-mountain-800 text-earth-200 hover:bg-mountain-700">1983 兩件襯衫</button>
+                    </div>
+                </div>
+
+                <!-- 時間軸動態顯示內容 -->
+                <div id="timeline-content" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center pt-4 border-t border-earth-400/15 transition-opacity duration-300">
+                    <div class="md:col-span-1">
+                        <span id="tl-badge" class="inline-block px-3 py-1 rounded-md bg-earth-400/15 text-earth-400 text-xs tracking-widest mb-2">WYOMING &bull; SUMMER 1963</span>
+                        <h4 id="tl-title" class="font-serif text-2xl text-earth-100">斷背山上的牧羊季節</h4>
+                        <p id="tl-location" class="text-xs text-earth-200/60 mt-1">地點：懷俄明州・斷背山營地</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <p id="tl-desc" class="text-earth-200/90 leading-relaxed font-light">
+                            1963年夏天，19歲的艾尼斯與傑克受僱在斷背山放牧。在寒冷的夜晚與孤寂的山野中，兩人打破了沉默的藩籬。這段無憂無慮的時光成為他們往後二十年反覆回望的唯一天堂。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 預告片區塊 (Trailer & Soundtrack) -->
+    <section id="trailer" class="py-24 md:py-32 px-6 md:px-12 bg-mountain-900/50 border-y border-earth-400/10 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-earth-400 text-xs tracking-[0.35em] uppercase">Official Trailer &amp; Original Score</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-earth-100 mt-2 mb-4">預告片與原聲弦音</h2>
+                <p class="text-earth-200/80 font-light text-sm md:text-base max-w-2xl mx-auto">
+                    透過攝影指導羅德里哥·普里托的自然光影，與奧斯卡得主古斯塔沃·桑塔歐拉拉極簡空靈的木吉他配樂，重溫2005年震撼全球影壇的感動。
+                </p>
+            </div>
+
+            <!-- 預告片播放器容器 -->
+            <div class="relative rounded-2xl overflow-hidden border border-earth-400/30 shadow-2xl bg-mountain-900 aspect-video max-w-4xl mx-auto">
+                <!-- 預告片封面與互動觸發按鈕 -->
+                <div id="trailer-poster" class="relative w-full h-full group cursor-pointer" onclick="playTrailer()">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85" 
+                         alt="斷背山預告片封面" 
+                         onerror="this.src='https://placehold.co/1280x720/131a21/c5a880?text=Official+Trailer'"
+                         class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-mountain-950/50 group-hover:bg-mountain-950/35 transition-colors flex flex-col items-center justify-center p-6 text-center">
+                        <!-- 播放按鈕 -->
+                        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-earth-400/90 text-mountain-950 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-8 h-8 md:w-10 md:h-10 fill-current ml-1" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        <span class="mt-4 font-serif text-lg md:text-xl text-earth-100 tracking-widest">點擊播放電影官方預告片</span>
+                        <span class="text-xs text-earth-300/80 mt-1 tracking-wider">Official Theatrical Trailer &bull; HD</span>
+                    </div>
+                </div>
+
+                <!-- 嵌入 YouTube 預告片 (點擊後載入) -->
+                <div id="trailer-iframe-container" class="hidden w-full h-full">
+                    <iframe id="trailer-iframe" class="w-full h-full" src="" title="Brokeback Mountain Official Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- 原聲帶曲目互動試聽意象 -->
+            <div class="max-w-4xl mx-auto mt-8 bg-mountain-900/90 border border-earth-400/20 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-earth-400/15 border border-earth-400/30 flex items-center justify-center text-earth-400 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs text-earth-400 tracking-widest uppercase">奧斯卡最佳原創配樂 &bull; Gustavo Santaolalla</p>
+                        <h4 class="font-serif text-lg text-earth-100">The Wings（斷背山主題弦音）</h4>
+                    </div>
+                </div>
+                <button id="ambient-sound-btn" onclick="toggleAmbientAudio()" class="w-full sm:w-auto px-5 py-2.5 rounded-full border border-earth-400/40 text-earth-200 hover:bg-earth-400 hover:text-mountain-950 transition-all text-xs tracking-widest flex items-center justify-center gap-2">
+                    <span id="sound-indicator" class="w-2 h-2 rounded-full bg-earth-400"></span>
+                    <span id="sound-btn-text">聆聽山谷吉他弦音意象</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 作品資訊區塊 (Film Details, Crew & Awards - 完整整合搜尋資料) -->
+    <section id="info" class="py-24 md:py-32 px-6 md:px-12 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-earth-400 text-xs tracking-[0.35em] uppercase">Production &amp; Accolades</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-earth-100 mt-2 mb-4">作品資訊與影史榮耀</h2>
+                <p class="text-earth-200/80 font-light text-sm md:text-base max-w-2xl mx-auto">
+                    改編自普立茲獎得主安妮·普露1997年發表於《紐約客》的同名短篇小說，橫掃全球各大影展最高榮譽。
+                </p>
+            </div>
+
+            <!-- 作品基本檔案與幕後主創雙欄卡片 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <!-- 左欄：基本作品檔案 -->
+                <div class="bg-mountain-900/80 border border-earth-400/20 rounded-2xl p-8">
+                    <div class="flex items-center justify-between border-b border-earth-400/15 pb-4 mb-6">
+                        <h3 class="font-serif text-2xl text-earth-100">基本作品檔案</h3>
+                        <span class="px-3 py-1 rounded-full bg-earth-400/15 text-earth-400 text-xs tracking-wider">20週年 4K 數位修復</span>
+                    </div>
+                    <dl class="space-y-4 text-sm">
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">中文 / 英文片名</dt>
+                            <dd class="text-earth-100 font-medium">斷背山 / Brokeback Mountain</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">首映年份與重映</dt>
+                            <dd class="text-earth-200 text-right">2005年首映（2025年推出20週年 4K 修復版重映）</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">片長 / 產地 / 語言</dt>
+                            <dd class="text-earth-200">134 分鐘 &bull; 美國、加拿大 &bull; 英語</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">電影類型</dt>
+                            <dd class="text-earth-200">美國西部浪漫劇情片（Western Romantic Drama）</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                            <dt class="text-earth-400 tracking-wider">原著文學</dt>
+                            <dd class="text-earth-200 text-right">安妮·普露（Annie Proulx）《紐約客》同名小說</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- 右欄：核心幕後製作團隊 -->
+                <div class="bg-mountain-900/80 border border-earth-400/20 rounded-2xl p-8">
+                    <div class="flex items-center justify-between border-b border-earth-400/15 pb-4 mb-6">
+                        <h3 class="font-serif text-2xl text-earth-100">核心幕後主創</h3>
+                        <span class="text-xs text-earth-200/60 tracking-widest uppercase">Creative Team</span>
+                    </div>
+                    <dl class="space-y-4 text-sm">
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">導演 Director</dt>
+                            <dd class="text-earth-100 font-medium">李安（Ang Lee）— 首位獲奧斯卡最佳導演之華人導演</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">編劇 Screenplay</dt>
+                            <dd class="text-earth-200">賴瑞·麥可莫特瑞（Larry McMurtry）、黛安娜·歐莎納（Diana Ossana）</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">攝影指導 Cinematography</dt>
+                            <dd class="text-earth-200">羅德里哥·普里托（Rodrigo Prieto）</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between border-b border-earth-400/10 pb-3 gap-1">
+                            <dt class="text-earth-400 tracking-wider">原創配樂 Original Score</dt>
+                            <dd class="text-earth-200">古斯塔沃·桑塔歐拉拉（Gustavo Santaolalla）</dd>
+                        </div>
+                        <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+                            <dt class="text-earth-400 tracking-wider">主題曲 Original Song</dt>
+                            <dd class="text-earth-200 italic font-serif">《A Love That Will Never Grow Old》</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+
+            <!-- 四大影展榮耀指標 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
+                <div class="bg-mountain-900/60 border border-earth-400/20 rounded-2xl p-6 text-center">
+                    <span class="font-display text-3xl md:text-4xl text-earth-400 font-semibold">金獅獎</span>
+                    <h4 class="font-serif text-base text-earth-100 mt-2">第62屆威尼斯影展</h4>
+                    <p class="text-xs text-earth-200/75 mt-2 leading-relaxed">榮獲最高榮譽最佳影片金獅獎</p>
+                </div>
+
+                <div class="bg-mountain-900/60 border border-earth-400/20 rounded-2xl p-6 text-center">
+                    <span class="font-display text-3xl md:text-4xl text-earth-400 font-semibold">3 項大獎</span>
+                    <h4 class="font-serif text-base text-earth-100 mt-2">第78屆奧斯卡金像獎</h4>
+                    <p class="text-xs text-earth-200/75 mt-2 leading-relaxed">獲8項提名，奪最佳導演、最佳改編劇本、最佳原創配樂</p>
+                </div>
+
+                <div class="bg-mountain-900/60 border border-earth-400/20 rounded-2xl p-6 text-center">
+                    <span class="font-display text-3xl md:text-4xl text-earth-400 font-semibold">4 項大獎</span>
+                    <h4 class="font-serif text-base text-earth-100 mt-2">第63屆金球獎</h4>
+                    <p class="text-xs text-earth-200/75 mt-2 leading-relaxed">劇情類最佳影片、最佳導演、最佳劇本、最佳原創歌曲</p>
+                </div>
+
+                <div class="bg-mountain-900/60 border border-earth-400/20 rounded-2xl p-6 text-center">
+                    <span class="font-display text-3xl md:text-4xl text-earth-400 font-semibold">4 項大獎</span>
+                    <h4 class="font-serif text-base text-earth-100 mt-2">英國電影學院獎 BAFTA</h4>
+                    <p class="text-xs text-earth-200/75 mt-2 leading-relaxed">最佳影片、最佳導演、最佳男配角、最佳改編劇本</p>
+                </div>
+            </div>
+
+            <!-- 互動式經典語錄分享卡片 -->
+            <div class="bg-gradient-to-br from-mountain-900 to-mountain-800 border border-earth-400/30 rounded-2xl p-8 md:p-10 text-center relative overflow-hidden">
+                <span class="text-earth-400/40 font-display text-7xl absolute top-2 left-6 select-none">“</span>
+                <p id="quote-zh" class="font-serif text-xl md:text-2xl text-earth-100 leading-relaxed max-w-2xl mx-auto">
+                    「我們完了，艾尼斯。我們現在除了斷背山以外什麼都沒有了。」
+                </p>
+                <p id="quote-author" class="text-xs tracking-[0.25em] text-earth-400 uppercase mt-4">
+                    — 傑克·崔斯特 Jack Twist
+                </p>
+                <div class="mt-8 flex flex-wrap justify-center gap-3">
+                    <button onclick="nextQuote()" class="px-5 py-2 rounded-full bg-mountain-950/60 border border-earth-400/30 text-earth-200 hover:border-earth-400 text-xs tracking-widest transition-all">
+                        切換經典對白
+                    </button>
+                    <button onclick="copyCurrentQuote()" class="px-5 py-2 rounded-full bg-earth-400 text-mountain-950 font-medium hover:bg-earth-200 text-xs tracking-widest transition-all">
+                        複製此段語錄
+                    </button>
+                </div>
+                <!-- 複製成功提示訊息框 -->
+                <div id="copy-toast" class="hidden mt-4 inline-block px-4 py-1.5 rounded-full bg-earth-400/20 text-earth-400 text-xs tracking-wider">
+                    已將語錄複製到剪貼簿
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 演員介紹區塊 (Cast & Characters - 含主演與重要配角) -->
+    <section id="cast" class="py-24 md:py-32 px-6 md:px-12 bg-mountain-900/50 border-y border-earth-400/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="text-earth-400 text-xs tracking-[0.35em] uppercase">Cast &amp; Characters</span>
+                <h2 class="font-serif text-3xl md:text-5xl text-earth-100 mt-2 mb-6">演員介紹與角色靈魂</h2>
+                <p class="max-w-2xl mx-auto text-earth-200/80 font-light text-sm md:text-base">
+                    從四位奧斯卡與金球獎級別的核心主演，到刻劃艾尼斯後半生情感轉折的關鍵女性角色，共同織就這部時代悲歌。
+                </p>
+            </div>
+
+            <!-- 四位領銜主演卡片網格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- 角色 1：希斯·萊傑 -->
+                <div class="cast-card group bg-mountain-900 rounded-2xl overflow-hidden border border-earth-400/15 hover:border-earth-400/50 transition-all duration-500 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-mountain-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Heath_Ledger.jpg?width=600" 
+                             alt="希斯·萊傑 Heath Ledger" 
+                             onerror="this.src='https://placehold.co/600x800/1e2933/c5a880?text=Heath+Ledger'"
+                             class="w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mountain-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-[11px] uppercase tracking-widest text-earth-400 block">飾 艾尼斯·德爾·瑪爾 (Ennis Del Mar)</span>
+                            <h3 class="font-serif text-xl text-earth-100">希斯·萊傑 Heath Ledger</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-earth-200/80 font-light leading-relaxed">
+                            內斂、壓抑、恐懼世俗目光的牧場牛仔。因童年目睹恐同暴力事件，始終不敢與傑克共同生活，將深情與痛苦全鎖在低沉的沉默背後。（入圍奧斯卡最佳男主角）
+                        </p>
+                        <div class="pt-4 border-t border-earth-400/10">
+                            <p class="text-xs italic font-serif text-earth-400">「如果你什麼都改變不了，那就只能忍受。」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 角色 2：傑克·葛倫霍 -->
+                <div class="cast-card group bg-mountain-900 rounded-2xl overflow-hidden border border-earth-400/15 hover:border-earth-400/50 transition-all duration-500 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-mountain-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Gyllenhaal_jake.jpg?width=600" 
+                             alt="傑克·葛倫霍 Jake Gyllenhaal" 
+                             onerror="this.src='https://placehold.co/600x800/1e2933/c5a880?text=Jake+Gyllenhaal'"
+                             class="w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mountain-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-[11px] uppercase tracking-widest text-earth-400 block">飾 傑克·崔斯特 (Jack Twist)</span>
+                            <h3 class="font-serif text-xl text-earth-100">傑克·葛倫霍 Jake Gyllenhaal</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-earth-200/80 font-light leading-relaxed">
+                            勇敢追愛、渴望自由的德州牛仔競技手。多次提議兩人一起經營小牧場，直至生命盡頭仍懷抱著對斷背山的憧憬。（榮獲英國電影學院獎最佳男配角）
+                        </p>
+                        <div class="pt-4 border-t border-earth-400/10">
+                            <p class="text-xs italic font-serif text-earth-400">「我們現在除了斷背山以外什麼都沒有了。」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 角色 3：蜜雪兒·威廉絲 -->
+                <div class="cast-card group bg-mountain-900 rounded-2xl overflow-hidden border border-earth-400/15 hover:border-earth-400/50 transition-all duration-500 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-mountain-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Michelle_Williams%2C_2015_%28cropped%29.jpg?width=600" 
+                             alt="蜜雪兒·威廉絲 Michelle Williams" 
+                             onerror="this.src='https://placehold.co/600x800/1e2933/c5a880?text=Michelle+Williams'"
+                             class="w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mountain-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-[11px] uppercase tracking-widest text-earth-400 block">飾 艾瑪·比爾斯 (Alma Beers)</span>
+                            <h3 class="font-serif text-xl text-earth-100">蜜雪兒·威廉絲 Michelle Williams</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-earth-200/80 font-light leading-relaxed">
+                            艾尼斯的妻子。無意間撞見丈夫與傑克的深吻後，在傳統家庭責任與內心痛苦中掙扎多年，最終鼓起勇氣選擇離婚。（入圍奧斯卡最佳女配角）
+                        </p>
+                        <div class="pt-4 border-t border-earth-400/10">
+                            <p class="text-xs italic font-serif text-earth-400">「你去釣魚從來不帶魚餌，艾尼斯。」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 角色 4：安·海瑟薇 -->
+                <div class="cast-card group bg-mountain-900 rounded-2xl overflow-hidden border border-earth-400/15 hover:border-earth-400/50 transition-all duration-500 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-mountain-800">
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Anne_Hathaway-68408_%28cropped%29.jpg?width=600" 
+                             alt="安·海瑟薇 Anne Hathaway" 
+                             onerror="this.src='https://placehold.co/600x800/1e2933/c5a880?text=Anne+Hathaway'"
+                             class="w-full h-full object-cover object-top grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mountain-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-[11px] uppercase tracking-widest text-earth-400 block">飾 露琳·紐森 (Lureen Newsome)</span>
+                            <h3 class="font-serif text-xl text-earth-100">安·海瑟薇 Anne Hathaway</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-earth-200/80 font-light leading-relaxed">
+                            傑克的妻子，德州農機商之女。從初期的奔放轉變為冷靜幹練的商場女性，在電話那頭克制而心碎地向艾尼斯道出傑克離世的消息。
+                        </p>
+                        <div class="pt-4 border-t border-earth-400/10">
+                            <p class="text-xs italic font-serif text-earth-400">「他常說要把骨灰撒在斷背山上。」</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 重要配角陣容 (琳達·卡德琳妮 & 凱特·瑪拉 - 附真實演員頭像) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-mountain-900/90 border border-earth-400/15 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Linda_Cardellini_(2019).jpg?width=300" 
+                         alt="琳達·卡德琳妮 Linda Cardellini"
+                         onerror="this.src='https://placehold.co/200x200/1e2933/c5a880?text=LC'"
+                         class="w-16 h-16 rounded-full object-cover object-top border border-earth-400/40 shrink-0 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div>
+                        <span class="text-xs tracking-widest uppercase text-earth-400">飾 凱西 (Cassie Cartwright)</span>
+                        <h4 class="font-serif text-xl text-earth-100 mt-0.5">琳達·卡德琳妮 Linda Cardellini</h4>
+                        <p class="text-sm text-earth-200/80 font-light mt-2 leading-relaxed">
+                            艾尼斯離婚後在當地餐廳結識的女侍，溫柔善良，曾真摯地試圖走進艾尼斯封閉已久的內心世界。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-mountain-900/90 border border-earth-400/15 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kate_Mara_in_2024.jpg?width=300" 
+                         alt="凱特·瑪拉 Kate Mara"
+                         onerror="this.src='https://placehold.co/200x200/1e2933/c5a880?text=KM'"
+                         class="w-16 h-16 rounded-full object-cover object-top border border-earth-400/40 shrink-0 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div>
+                        <span class="text-xs tracking-widest uppercase text-earth-400">飾 小艾瑪 (Alma Jr., 19歲)</span>
+                        <h4 class="font-serif text-xl text-earth-100 mt-0.5">凱特·瑪拉 Kate Mara</h4>
+                        <p class="text-sm text-earth-200/80 font-light mt-2 leading-relaxed">
+                            艾尼斯的長女。片尾前來拖車屋邀請父親參加自己的婚禮，象徵艾尼斯終於學會在傷痛中祝福下一代並與自己和解。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Gallery 劇照與視覺美學畫廊 -->
+    <section id="gallery" class="py-24 md:py-32 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-earth-400 text-xs tracking-[0.35em] uppercase">Cinematography &amp; Filming Locations</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-earth-100 mt-2">實景取景地與攝影美學畫廊</h2>
+                    <p class="text-earth-200/80 font-light text-sm mt-2">電影雖設定於懷俄明州，實則全程於加拿大亞伯達省洛磯山脈取景，點擊畫面可放大檢視幕後細節。</p>
+                </div>
+
+                <!-- 畫廊分類篩選器 -->
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs tracking-widest bg-earth-400 text-mountain-950 font-medium transition-all">全部畫面</button>
+                    <button data-filter="landscape" class="filter-btn px-4 py-2 rounded-full text-xs tracking-widest bg-mountain-800 text-earth-200 hover:bg-mountain-700 transition-all">實景取景地</button>
+                    <button data-filter="campfire" class="filter-btn px-4 py-2 rounded-full text-xs tracking-widest bg-mountain-800 text-earth-200 hover:bg-mountain-700 transition-all">營火與夜色</button>
+                    <button data-filter="memory" class="filter-btn px-4 py-2 rounded-full text-xs tracking-widest bg-mountain-800 text-earth-200 hover:bg-mountain-700 transition-all">時代印記</button>
+                </div>
+            </div>
+
+            <!-- 劇照網格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <!-- 劇照 1：真實取景地 Mt. Lougheed -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="landscape"
+                     onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Mt._Lougheed.jpg', '斷背山真實取景地：Mt. Lougheed', '位於加拿大亞伯達省卡納納斯基斯（Kananaskis Country）的洛格希德山，正是片中「斷背山」高海拔牧場的真實拍攝山峰。')">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mt._Lougheed.jpg?width=900" 
+                         onerror="this.src='https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80'"
+                         alt="斷背山真實取景地：Mt. Lougheed" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Location I &bull; 實景取景地</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">斷背山真身：洛格希德山</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 2 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="campfire"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=85', '篝火旁的低語', '深夜營火微光映照著兩人的臉龐，在荒野孤寂中建立起無需言語的默契。')">
+                    <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80" alt="篝火旁的低語" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene II &bull; 營火與夜色</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">篝火旁的低語</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 3 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="memory"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85', '通往西部的公路', '傑克駕駛著舊卡車穿越無盡公路，每一次北上都是為了短暫觸碰真實的自己。')">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="通往西部的公路" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene III &bull; 時代印記</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">通往西部的公路</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 4：真實取景地 Fortress Mountain -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="landscape"
+                     onclick="openLightbox('https://commons.wikimedia.org/wiki/Special:FilePath/Fortress_Mountain.jpg?width=1600', '堡壘山高海拔牧場', '劇組在海拔超過兩千公尺的山區搭建羊群營地，捕捉最純粹、冷冽的西部自然光影。')">
+                    <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Fortress_Mountain.jpg?width=900" 
+                         onerror="this.src='https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80'"
+                         alt="堡壘山高海拔牧場" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Location IV &bull; 實景取景地</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">堡壘山高海拔牧場</h3>
+                    </div>
+                </div>
+
+                <!-- 角色 2：傑克·葛倫霍 -->
+                <div class="cast-card group bg-mountain-900 rounded-2xl overflow-hidden border border-earth-400/15 hover:border-earth-400/50 transition-all duration-500 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-mountain-800">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                             alt="傑克·崔斯特 意象" 
+                             onerror="this.src='https://placehold.co/600x800/1e2933/c5a880?text=Jake+Gyllenhaal'"
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mountain-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-[11px] uppercase tracking-widest text-earth-400 block">飾 傑克·崔斯特 (Jack Twist)</span>
+                            <h3 class="font-serif text-xl text-earth-100">傑克·葛倫霍 Jake Gyllenhaal</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-earth-200/80 font-light leading-relaxed">
+                            勇敢追愛、渴望自由的德州牛仔競技手。多次提議兩人一起經營小牧場，直至生命盡頭仍懷抱著對斷背山的憧憬。（榮獲英國電影學院獎最佳男配角）
+                        </p>
+                        <div class="pt-4 border-t border-earth-400/10">
+                            <p class="text-xs italic font-serif text-earth-400">「我們現在除了斷背山以外什麼都沒有了。」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 角色 3：蜜雪兒·威廉絲 -->
+                <div class="cast-card group bg-mountain-900 rounded-2xl overflow-hidden border border-earth-400/15 hover:border-earth-400/50 transition-all duration-500 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-mountain-800">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" 
+                             alt="艾瑪·比爾斯 意象" 
+                             onerror="this.src='https://placehold.co/600x800/1e2933/c5a880?text=Michelle+Williams'"
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mountain-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-[11px] uppercase tracking-widest text-earth-400 block">飾 艾瑪·比爾斯 (Alma Beers)</span>
+                            <h3 class="font-serif text-xl text-earth-100">蜜雪兒·威廉絲 Michelle Williams</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-earth-200/80 font-light leading-relaxed">
+                            艾尼斯的妻子。無意間撞見丈夫與傑克的深吻後，在傳統家庭責任與內心痛苦中掙扎多年，最終鼓起勇氣選擇離婚。（入圍奧斯卡最佳女配角）
+                        </p>
+                        <div class="pt-4 border-t border-earth-400/10">
+                            <p class="text-xs italic font-serif text-earth-400">「你去釣魚從來不帶魚餌，艾尼斯。」</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 角色 4：安·海瑟薇 -->
+                <div class="cast-card group bg-mountain-900 rounded-2xl overflow-hidden border border-earth-400/15 hover:border-earth-400/50 transition-all duration-500 flex flex-col">
+                    <div class="relative h-72 overflow-hidden bg-mountain-800">
+                        <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=800&q=80" 
+                             alt="露琳·紐森 意象" 
+                             onerror="this.src='https://placehold.co/600x800/1e2933/c5a880?text=Anne+Hathaway'"
+                             class="w-full h-full object-cover grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mountain-900 via-transparent to-transparent"></div>
+                        <div class="absolute bottom-4 left-4">
+                            <span class="text-[11px] uppercase tracking-widest text-earth-400 block">飾 露琳·紐森 (Lureen Newsome)</span>
+                            <h3 class="font-serif text-xl text-earth-100">安·海瑟薇 Anne Hathaway</h3>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+                        <p class="text-sm text-earth-200/80 font-light leading-relaxed">
+                            傑克的妻子，德州農機商之女。從初期的奔放轉變為冷靜幹練的商場女性，在電話那頭克制而心碎地向艾尼斯道出傑克離世的消息。
+                        </p>
+                        <div class="pt-4 border-t border-earth-400/10">
+                            <p class="text-xs italic font-serif text-earth-400">「他常說要把骨灰撒在斷背山上。」</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 重要配角陣容 (琳達·卡德琳妮 & 凱特·瑪拉 - 取自搜尋報告) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-mountain-900/90 border border-earth-400/15 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div class="w-14 h-14 rounded-full bg-earth-400/15 border border-earth-400/30 flex items-center justify-center font-serif text-lg text-earth-400 shrink-0">
+                        LC
+                    </div>
+                    <div>
+                        <span class="text-xs tracking-widest uppercase text-earth-400">飾 凱西 (Cassie Cartwright)</span>
+                        <h4 class="font-serif text-xl text-earth-100 mt-0.5">琳達·卡德琳妮 Linda Cardellini</h4>
+                        <p class="text-sm text-earth-200/80 font-light mt-2 leading-relaxed">
+                            艾尼斯離婚後在當地餐廳結識的女侍，溫柔善良，曾真摯地試圖走進艾尼斯封閉已久的內心世界。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-mountain-900/90 border border-earth-400/15 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                    <div class="w-14 h-14 rounded-full bg-earth-400/15 border border-earth-400/30 flex items-center justify-center font-serif text-lg text-earth-400 shrink-0">
+                        KM
+                    </div>
+                    <div>
+                        <span class="text-xs tracking-widest uppercase text-earth-400">飾 小艾瑪 (Alma Jr., 19歲)</span>
+                        <h4 class="font-serif text-xl text-earth-100 mt-0.5">凱特·瑪拉 Kate Mara</h4>
+                        <p class="text-sm text-earth-200/80 font-light mt-2 leading-relaxed">
+                            艾尼斯的長女。片尾前來拖車屋邀請父親參加自己的婚禮，象徵艾尼斯終於學會在傷痛中祝福下一代並與自己和解。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Gallery 劇照與視覺美學畫廊 -->
+    <section id="gallery" class="py-24 md:py-32 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-earth-400 text-xs tracking-[0.35em] uppercase">Cinematography Gallery</span>
+                    <h2 class="font-serif text-3xl md:text-5xl text-earth-100 mt-2">攝影美學與劇照畫廊</h2>
+                    <p class="text-earth-200/80 font-light text-sm mt-2">攝影指導羅德里哥·普里托（Rodrigo Prieto）捕捉的蒼涼與詩意，點擊劇照可放大檢視。</p>
+                </div>
+
+                <!-- 畫廊分類篩選器 -->
+                <div class="flex flex-wrap gap-2" id="gallery-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs tracking-widest bg-earth-400 text-mountain-950 font-medium transition-all">全部畫面</button>
+                    <button data-filter="landscape" class="filter-btn px-4 py-2 rounded-full text-xs tracking-widest bg-mountain-800 text-earth-200 hover:bg-mountain-700 transition-all">落磯山脈</button>
+                    <button data-filter="campfire" class="filter-btn px-4 py-2 rounded-full text-xs tracking-widest bg-mountain-800 text-earth-200 hover:bg-mountain-700 transition-all">營火與夜色</button>
+                    <button data-filter="memory" class="filter-btn px-4 py-2 rounded-full text-xs tracking-widest bg-mountain-800 text-earth-200 hover:bg-mountain-700 transition-all">時代印記</button>
+                </div>
+            </div>
+
+            <!-- 劇照網格 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+                <!-- 劇照 1 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="landscape"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85', '斷背山的黎明', '1963年夏，懷俄明州高海拔牧場的晨霧與冷冽空氣，見證了兩人命運的交會。')">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80" alt="斷背山的黎明" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene I &bull; 落磯山脈</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">斷背山的黎明</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 2 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="campfire"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=1600&q=85', '篝火旁的低語', '深夜營火微光映照著兩人的臉龐，在荒野孤寂中建立起無需言語的默契。')">
+                    <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=80" alt="篝火旁的低語" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene II &bull; 營火與夜色</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">篝火旁的低語</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 3 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="memory"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85', '通往西部的公路', '傑克駕駛著舊卡車穿越無盡公路，每一次北上都是為了短暫觸碰真實的自己。')">
+                    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="通往西部的公路" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene III &bull; 時代印記</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">通往西部的公路</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 4 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="landscape"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=1600&q=85', '高山湖泊倒影', '清澈冰冷的山間溪流與湖泊，象徵著兩人未曾被世俗污染的純粹情感。')">
+                    <img src="https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80" alt="高山湖泊倒影" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene IV &bull; 落磯山脈</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">高山湖泊倒影</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 5 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="campfire"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85', '星空下的帳篷', '高海拔星空下，帳篷內外的溫差成了他們對抗現實世界的最後堡壘。')">
+                    <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80" alt="星空下的帳篷" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene V &bull; 營火與夜色</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">星空下的帳篷</h3>
+                    </div>
+                </div>
+
+                <!-- 劇照 6 -->
+                <div class="gallery-item group relative rounded-2xl overflow-hidden cursor-pointer border border-earth-400/15 aspect-[4/3]" 
+                     data-category="memory"
+                     onclick="openLightbox('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1600&q=85', '懷俄明的風與明信片', '一疊泛黃的斷背山明信片與兩件緊緊相擁的舊襯衫，承載了一生無法言說的承諾。')">
+                    <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=900&q=80" alt="懷俄明的風與明信片" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-mountain-950/90 via-mountain-950/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity"></div>
+                    <div class="absolute bottom-5 left-5 right-5">
+                        <span class="text-[10px] tracking-widest uppercase text-earth-400">Scene VI &bull; 時代印記</span>
+                        <h3 class="font-serif text-lg text-earth-100 mt-0.5">懷俄明的風與明信片</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 Footer -->
+    <footer class="bg-mountain-950 border-t border-earth-400/15 py-12 px-6 text-center">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <p class="font-display text-xl tracking-[0.25em] uppercase text-earth-200">Brokeback Mountain (2005 — 2025 20th Anniversary)</p>
+            <p class="text-xs text-earth-200/60 tracking-wider">
+                Directed by Ang Lee &bull; Based on the short story by Annie Proulx &bull; Music by Gustavo Santaolalla
+            </p>
+            <p class="text-[11px] text-earth-400/60 pt-4">
+                本網站為電影藝術致敬與視覺敘事展示頁面
+            </p>
+        </div>
+    </footer>
+
+    <!-- Lightbox 劇照燈箱彈窗 -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-mountain-950/95 backdrop-blur-md flex items-center justify-center p-4 md:p-10" onclick="closeLightbox(event)">
+        <div class="relative max-w-4xl w-full bg-mountain-900 border border-earth-400/30 rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" aria-label="關閉燈箱" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-mountain-950/80 text-earth-100 hover:text-earth-400 flex items-center justify-center border border-earth-400/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <img id="lightbox-img" src="" alt="劇照放大檢視" class="w-full max-h-[65vh] object-cover">
+            <div class="p-6 md:p-8">
+                <h3 id="lightbox-title" class="font-serif text-2xl text-earth-100"></h3>
+                <p id="lightbox-desc" class="text-sm text-earth-200/85 font-light mt-2 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入 Tone.js 用於合成溫暖的空靈吉他環境音（無需外部音檔 URL） -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        // 1. 導覽列滾動背景變化與視差效果
+        const navbar = document.getElementById('navbar');
+        const heroBg = document.getElementById('hero-bg');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY > 60) {
+                navbar.classList.add('bg-mountain-950/90', 'backdrop-blur-md', 'border-earth-400/15', 'py-3');
+                navbar.classList.remove('border-transparent', 'py-4');
+            } else {
+                navbar.classList.remove('bg-mountain-950/90', 'backdrop-blur-md', 'border-earth-400/15', 'py-3');
+                navbar.classList.add('border-transparent', 'py-4');
+            }
+
+            // 輕微視差位移
+            if (heroBg && scrollY < window.innerHeight) {
+                heroBg.style.transform = `scale(1.05) translateY(${scrollY * 0.18}px)`;
+            }
+        });
+
+        // 手機版選單切換
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 2. 故事時間軸互動資料與切換邏輯
+        const timelineData = {
+            '1963': {
+                badge: 'WYOMING • SUMMER 1963',
+                title: '斷背山上的牧羊季節',
+                location: '地點：懷俄明州・斷背山營地',
+                desc: '1963年夏天，19歲的艾尼斯與傑克受僱在斷背山放牧。在寒冷的夜晚與孤寂的山野中，兩人打破了沉默的藩籬。這段無憂無慮的時光成為他們往後二十年反覆回望的唯一天堂。'
+            },
+            '1967': {
+                badge: 'REUNION • SUMMER 1967',
+                title: '四年後的重逢與深吻',
+                location: '地點：懷俄明州・里弗頓小鎮',
+                desc: '各自結婚生子四年後，傑克寄來明信片並驅車前來探望。在樓梯轉角處壓抑不住的相擁與深吻，徹底喚醒了兩人深埋心底的渴望，卻也開啟了長達十餘年的聚少離多。'
+            },
+            '1975': {
+                badge: 'SOLITUDE • AUTUMN 1975',
+                title: '以釣魚為名的山林相聚',
+                location: '地點：大角山脈・無人溪谷',
+                desc: '每年一兩次的「釣魚之旅」成了他們唯一能卸下社會面具的時刻。傑克渴望兩人能一起經營小牧場共度餘生，但艾尼斯因童年陰影始終不敢跨出那一步，兩人在湖畔爆發最心碎的爭執。'
+            },
+            '1983': {
+                badge: 'ETERNITY • 1983',
+                title: '衣櫃深處的兩件襯衫',
+                location: '地點：德州閃電平地 & 懷俄明拖車屋',
+                desc: '艾尼斯寄出的明信片被蓋上「查無此人（DECEASED）」退回。他在傑克老家的衣櫃暗格裡，發現了1963年兩人相擁時沾血的舊襯衫——傑克的藍色襯衫緊緊包裹著艾尼斯的格子襯衫，宛如永恆的擁抱。'
+            }
+        };
+
+        const timelineBtns = document.querySelectorAll('.timeline-btn');
+        const tlContent = document.getElementById('timeline-content');
+
+        timelineBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 更新按鈕樣式
+                timelineBtns.forEach(b => {
+                    b.classList.remove('bg-earth-400', 'text-mountain-950', 'font-medium');
+                    b.classList.add('bg-mountain-800', 'text-earth-200');
+                });
+                btn.classList.remove('bg-mountain-800', 'text-earth-200');
+                btn.classList.add('bg-earth-400', 'text-mountain-950', 'font-medium');
+
+                // 淡出淡入更新內容
+                const year = btn.getAttribute('data-year');
+                const data = timelineData[year];
+                tlContent.style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('tl-badge').textContent = data.badge;
+                    document.getElementById('tl-title').textContent = data.title;
+                    document.getElementById('tl-location').textContent = data.location;
+                    document.getElementById('tl-desc').textContent = data.desc;
+                    tlContent.style.opacity = '1';
+                }, 200);
+            });
+        });
+
+        // 3. 預告片播放觸發
+        function playTrailer() {
+            const poster = document.getElementById('trailer-poster');
+            const container = document.getElementById('trailer-iframe-container');
+            const iframe = document.getElementById('trailer-iframe');
+            
+            // 載入官方預告片 YouTube Embed
+            iframe.src = "https://www.youtube.com/embed/kPR53563h2s?autoplay=1&rel=0";
+            poster.classList.add('hidden');
+            container.classList.remove('hidden');
+        }
+
+        // 4. 使用 Tone.js 模擬空靈西部木吉他氛圍音效
+        let isPlayingAmbient = false;
+        let ambientSynth = null;
+        let ambientLoop = null;
+
+        async function toggleAmbientAudio() {
+            const btnText = document.getElementById('sound-btn-text');
+            const indicator = document.getElementById('sound-indicator');
+
+            if (!isPlayingAmbient) {
+                try {
+                    await Tone.start();
+                    if (!ambientSynth) {
+                        const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.6 }).toDestination();
+                        ambientSynth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.08, decay: 1.2, sustain: 0.2, release: 2.5 }
+                        }).connect(reverb);
+                        ambientSynth.volume.value = -12;
+
+                        // 富有西部民謠憂鬱色彩的和弦進行 (Dm - Am - Bb - F)
+                        const notes = [
+                            ['D3', 'A3', 'F4'],
+                            ['A2', 'E3', 'C4'],
+                            ['Bb2', 'F3', 'D4'],
+                            ['F2', 'C3', 'A3']
+                        ];
+                        let step = 0;
+                        ambientLoop = new Tone.Loop(time => {
+                            const chord = notes[step % notes.length];
+                            ambientSynth.triggerAttackRelease(chord[0], '2n', time);
+                            ambientSynth.triggerAttackRelease(chord[1], '2n', time + 0.4);
+                            ambientSynth.triggerAttackRelease(chord[2], '2n', time + 0.8);
+                            step++;
+                        }, '2m');
+                    }
+                    Tone.Transport.start();
+                    ambientLoop.start(0);
+                    isPlayingAmbient = true;
+                    btnText.textContent = '暫停山谷吉他弦音';
+                    indicator.classList.add('animate-ping', 'bg-green-400');
+                    indicator.classList.remove('bg-earth-400');
+                } catch (e) {
+                    console.error('Audio playback failed:', e);
+                }
+            } else {
+                Tone.Transport.stop();
+                if (ambientLoop) ambientLoop.stop();
+                isPlayingAmbient = false;
+                btnText.textContent = '聆聽山谷吉他弦音意象';
+                indicator.classList.remove('animate-ping', 'bg-green-400');
+                indicator.classList.add('bg-earth-400');
+            }
+        }
+
+        // 5. Gallery 畫廊篩選功能
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-earth-400', 'text-mountain-950', 'font-medium');
+                    b.classList.add('bg-mountain-800', 'text-earth-200');
+                });
+                btn.classList.remove('bg-mountain-800', 'text-earth-200');
+                btn.classList.add('bg-earth-400', 'text-mountain-950', 'font-medium');
+
+                const filter = btn.getAttribute('data-filter');
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Lightbox 燈箱控制
+        function openLightbox(imgSrc, title, desc) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-title').textContent = title;
+            document.getElementById('lightbox-desc').textContent = desc;
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 6. 經典語錄切換與複製 (同步更新搜尋報告中的經典名言)
+        const quotes = [
+            {
+                text: '「我們完了，艾尼斯。我們現在除了斷背山以外什麼都沒有了。」',
+                author: '— 傑克·崔斯特 Jack Twist'
+            },
+            {
+                text: '「我真希望我知道該怎麼戒掉你。」',
+                author: '— 傑克·崔斯特 Jack Twist'
+            },
+            {
+                text: '「傑克，我發誓……」',
+                author: '— 艾尼斯·德爾·瑪爾 Ennis Del Mar'
+            },
+            {
+                text: '「每個人心中都有一座斷背山，那裡是我們靈魂最純粹、卻也最難以抵達的地方。」',
+                author: '— 導演 李安 Ang Lee'
+            }
+        ];
+        let currentQuoteIdx = 0;
+
+        function nextQuote() {
+            currentQuoteIdx = (currentQuoteIdx + 1) % quotes.length;
+            document.getElementById('quote-zh').textContent = quotes[currentQuoteIdx].text;
+            document.getElementById('quote-author').textContent = quotes[currentQuoteIdx].author;
+        }
+
+        function copyCurrentQuote() {
+            const textToCopy = `${quotes[currentQuoteIdx].text} ${quotes[currentQuoteIdx].author}`;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
